@@ -1,0 +1,101 @@
+This class provides an object-oriented interface to FITS images as both primary data units and extensions, the only difference between these of course being a few mandatory keywords in the unit header which the class keeps track of if necessary.
+
+## Note on Image Cubes and N-Dimensional Data
+The most typical use-case scenario with FITS files is in fact the manipulation of 2-dimensional image data, and so this is what the class is designed around. If a user must truly interact with N-dimensional arrays, then there is a method to return the data unit and the user may do what they wish with it.
+
+Vectors are transformed to 2D arrays with width = 1, but elements may be indexed with a single indexer (FITSImage[index]).
+
+In the case where a primary unit is saved as a stack of images, i.e. a "_**data cube**_", typically each layer actually represents something unique such as, for example, R, G, and B color bands, etc. This is considered extremely poor practice to save an image set in this way - it is better to save the images as _**named extensions**_ so that each may be given an explicit name and their own unique keywords if necessary. Thus, one may use the function _ExtendizePrimaryImageLayerCube_ to pull the image layer out of the primary data unit and save them as extensions with names provided, etc.
+
+## Constructors
+`FITSImage(String^ FullFileName, bool mayContainExtensions);`  Create a dummy FITSImage object with arbitrary filename. Set the EXTEND key to true or false.
+
+`FITSImage(String^ FullFileName, Object^ ImageData, bool Do_Stats, bool do_parallel);`  Create a FITSImage object with an existing ImageData vector or array of values. Optionally determine statistics of the data and perform construction operation with parallelism.
+
+`FITSImage(String^ FullFileName, array<int, 1>^ Range, bool Populate_Header, bool Populate_Data, bool Do_Stats, bool do_parallel);`  Create a FITSImage object from a primary data unit in a file on disk. Optionally load only a sub-range of the image, populate its header lines, populate its data, and perform statistics and construction operations with parallelism.
+
+`FITSImage(String^ FullFileName, String^ extensionName, array<int, 1>^ Range, bool Populate_Header, bool Populate_Data, bool Do_Stats, bool do_parallel);`  Same as previous, but read an IMAGE extension to build the object.
+
+`FITSImage(String^ FullFileName, String^ DiskUCharBufferName, TypeCode Precision, int NAxis1, int NAxis2);`  Use this only if there is a raw data file on disk containing only the image data. Specify the precision the data is saved at on disk, and its axes dimensions.
+
+## Writing
+`void WriteImage(TypeCode Precision, bool do_parallel);`  Write the image as a primary unit with its internal filename, at the specified precision, and optionally with parallelism for constructing the buffers. Any existing extensions of a file with the same name will be conserved.
+
+`void WriteImage(String^ FullFileName, TypeCode Precision, bool do_parallel);`  Same as above, but specify the file name.
+
+`void WriteImage(String^ FullFileName, String^ extensionName, bool overwriteExtensionIfExists, TypeCode Precision, bool do_parallel);`  Save the image as an extension. Any existing primary unit and other extensions will be conserved in the file.
+
+`void WriteFileFromDiskBuffer(bool DeleteOrigDiskBuffer);`  Use this to save the FITSImage object constructed from the constructor referencing raw data on disk.
+
+## Static File I/O
+`static array<double, 2>^ ConvertTxtToDblArray(String^ FullFileName, bool IsPoorlyFormatted);`  Convert a text file to an array of data.
+
+`static array<double, 2>^ ReadImageArrayOnly(String^ file, array<int, 1>^ Range, bool do_parallel);`  Just get the image data array from a file on disk.
+
+`static array<double>^ ReadImageVectorOnly(String^ file, array<int, 1>^ Range, bool do_parallel);`  Just get the data vector, assuming it is a vector.
+
+`static array<double>^ ReadPrimaryNDimensionalData(String^ fullFileName, array<int>^ &nAxisN);`  Return an N-dimensional primary data unit as a double vector. The axes dimensions are returned to the user in nAxisN.
+
+`static void ExtendizePrimaryImageLayerCube(String^ sourceFullFileName, String^ destFullFileName, array<String^>^ layerExtensionNames);`  Pull out the image layers from the image cube in the primary unit, and write them as named extensions instead.
+
+## Image Operations
+`void StatsUpD(bool do_parallel);`  Updates the statistics for the primary image: maximum, minimum, mean, median, and standard deviation.
+
+`void SetImage(array<double, 2>^ ImageData, bool Do_Stats, bool do_parallel);`  Use SetImage to replace the existing double array for the FITSImage object with a new double array.
+
+`array<double, 2>^ GetSubImage(int X_Center, int Y_Center, int X_HalfWidth, int Y_HalfWidth);`  Returns a double array of a subset of coordinates from the primary image.
+
+`array<double, 2>^ GetSubImage(int X_Center, int Y_Center, int X_HalfWidth, int Y_HalfWidth, array<int>^ &xdata, array<int>^& ydata);`  Same as previous, but also return to the user vectors of the indices of the extracted array.
+
+`array<double, 2>^ GetSubImage(array<int, 1>^ Range);`  Returns a double array of a subset of coordinates from the primary image.
+
+`void RotateCW(bool CW);`  Rotate the primary image by 90 degrees.
+
+`void FlipVertical();`  Flips the image across the horizontal axis, i.e. up to down.
+
+`void FlipHorizontal();`  Flips the image across the vertical axis, i.e. left to right.
+
+## Header Operations
+Header operations may all be accessed via the [FITSImageHeader](https://github.com/user29A/JPFits/wiki/FITSImageHeader) class instance accessed via FITSImage->Header.
+
+## Static Operators
+One may apply common mathematical operators between FITSImages and/or scalars. For example data_array = FITSImage_A - FITSImage_B, or, FITSImage_C = FITSImage_A - 3.14159. Coded operators are +, -, *, /, and ^, between co-dimensional FITSImage image data arrays (or vectors) and/or scalars with the scalar being either on the right or the left hand side of the operator relative to the image. The operators return a data array, not a FITSImage object, and so if a FITSImage object should have its data updated, use SetImage to update the FITSImage object's data.
+
+## Properties
+`property double default[int]`  Index the FITSImage data vector, assuming it is a vector. Get and Set vector elements.
+
+`property double default[int, int]`  Index the FITSImage data array. Get and Set array elements.
+
+`property double Min`  Min returns the minimum of the FITS image data array.  Returns zero if there is no array loaded or if stats have not been performed.
+
+`property double Max`  Max returns the maximum of the FITS image data array.  Returns zero if there is no array loaded or if stats have not been performed.
+
+`property double Median`  Median returns the median of the FITS image data array.  Returns zero if there is no array loaded or if stats have not been performed.
+
+`property double Mean`  Mean returns the average of the FITS image data array.  Returns zero if there is no array loaded or if stats have not been performed.
+
+`property double Std`  Std returns the standard deviation of the FITS image data array.  Returns zero if there is no array loaded or if stats have not been performed.
+
+`property double Sum`  Sum returns the sum of the FITS image data array.  Returns zero if there is no array loaded or if stats have not been performed.
+
+`property int Width`  Width returns the width of the FITS image data array.  Returns zero if there is no array loaded.
+
+`property int Height`  Height returns the height of the FITS image data array.  Returns zero if there is no array loaded.
+
+`property int Length`  Length returns the total number of elements of the FITS image data array.  Returns zero if there is no array loaded.
+
+`property String^ FileName`  FileName accesses just the file name of the FITS object, without the path. Get and Set. If it is Set, the full path name is tracked internally.
+
+`property String^ FilePath`  FilePath accesses just the file path of the FITS object. Get and Set. It if is Set, the full path name is tracked internally.
+
+`property String^ FullFileName`  FullFileName accesses the full file path + name of the FITS object. Get and Set. If it is Set, the path and the filename are tracked internally.
+		
+`property array<double, 2>^ Image`  Image accesses the 2-D double array of the primary FITS object image. If the data is a vector then the width of the array = 1. Individual elements of the array can be accessed by indexing Image[x, y], or by using the default indexer of the FITSImage object. Property setter automatically performs image stats when Image is set. Use SetImage instead for option to not perform stats.
+
+`property array<String^>^ HeaderKeys`  HeaderKeys accesses a string array of all keys of the primary header. Get only. Use header operations for manipulating the header entries.
+
+`property array<String^>^ HeaderKeyValues`  HeaderKeyValues accesses a string array of all key values of the primary header. Get only. Use header operations for manipulating the header entries.
+
+`property array<String^>^ HeaderKeyComments`  HeaderKeyComments accesses a string array of all key comments of the primary header. Get only. Use header operations for manipulating the header entries.
+
+`property array<String^>^ Header`  Header returns a fully formatted header card(s) from the FITSImage object's header keys of an appropriate multiple of 2880 bytes.
