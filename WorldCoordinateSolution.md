@@ -90,6 +90,6 @@ WorldCoordinateSolution class for creating, interacting with, and solving the pa
 
 `public bool Exists()` Checks if a WCS solution has been computed for this instance.
 
-`public void Grid_MakeWCSGrid(int imagepixels_width, int imagepixels_height, float xscale, float yscale)` Generates arrays of PointF arrays which represent grid lines in Right Ascension and Declination. The lines are accessed via Grid_RightAscensionPoints and Grid_DeclinationPoints. The sexagesimal labels for each grid line are accessed via Grid_RightAscensionLabels and Grid_DeclinationLabels. `imagepixels_width` Image pixels width.
+`public void Grid_MakeWCSGrid(int imagepixels_width, int imagepixels_height, float xscale, float yscale)` Generates arrays of PointF arrays which represent grid lines in Right Ascension and Declination. The lines are accessed via Grid_RightAscensionPoints and Grid_DeclinationPoints. The sexagesimal labels for each grid line are accessed via Grid_RightAscensionLabels and Grid_DeclinationLabels. `imagepixels_width` Image pixels width. `imagepixels_height` Image pixels height. `xscale` Window pixels per image pixel. `yscale` Window pixels per image pixel.
 
 
