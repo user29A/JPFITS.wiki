@@ -50,13 +50,25 @@ WorldCoordinateSolution class for creating, interacting with, and solving the pa
 
 `public void SetCPIXPixels(int coordinate_Axis, double[] cpixs)` Sets the array of one-based coordinate pixels on one-based axis n (Coordinate_Pixels[n]) used for this World Coordinate Solution.
 
+`public double GetCRVALn(int coordinate_Axis)` Gets the Coordinate Reference Value for the one-based axis n.
 
+`public void SetCRVALn(int coordinate_Axis, double val)` Sets the Coordinate Reference Value for the one-based axis n.
 
+`public double GetCRPIXn(int coordinate_Axis)` Gets the one-based Coordinate Reference Pixel for the one-based axis n.
 
+`public void SetCRPIXn(int coordinate_Axis, double val)` Sets the one-based Coordinate Reference Pixel for the one-based axis n.
 
+`public double GetCDELTn(int coordinate_Axis)` Gets the world coordinate solution plate scale (arcseconds per pixel) for one-based axis n: CDELTn(int n).
 
+`public double GetCROTAn(int coordinate_Axis)` Gets the world coordinate solution field rotation (degrees) for one-based axis n: WCSROTn(int n).
 
+`public string GetCTYPEn(int coordinate_Axis)` Gets the world coordinate solution type for one-based axis n: CTYPEn(int n).
 
+`public void Solve_WCS(string WCS_Type, double[] X_pix, double[] Y_pix, bool zero_based_pixels, double[] cval1, double[] cval2, JPFITS.FITSHeader header)` Solves the projection parameters for a given list of pixel and coordinate values. Pass nullptr for FITS if writing WCS parameters to a primary header not required. `WCS_Type` The world coordinate solution type. For example: TAN, for tangent-plane or Gnomic projection. Only TAN is currently supported. `X_pix` An array of the image x-axis pixel locations. `Y_pix` An array of the image y-axis pixel locations. `zero_based_pixels` A boolean to indicate if the X_Pix and Y_Pix are zero-based coordinates. They will be converted to one-based if true. `cval1` An array of coordinate values in degrees on coordinate axis 1. `cval2` An array of coordinate values in degrees on coordinate axis 2. `header` An FITSImageHeader instance to write the solution into. Pass null if not required.
+
+`public void Get_Pixel(double cval1, double cval2, string WCS_Type, out double X_pix, out double Y_pix, bool return_zero_based_pixels)` Gets the image [x, y] pixel position for a given world coordinate in degrees at cval1 and cval2. `cval1` A coordinate values in degrees on coordinate axis 1 (i.e. right ascension). `cval2` A coordinate values in degrees on coordinate axis 2 (i.e. declination). `WCS_Type` The type of WCS solution: "TAN" for tangent-plane or Gnomic projection. Only "TAN" supported at this time. `X_pix` The x-pixel position of the sky coordinate. `Y_pix` The y-pixel position of the sky coordinate. `return_zero_based_pixels` If the pixels for the image should be interpreted as zero-based, pass true.
+
+`public void Get_Pixels(double[] cval1, double[] cval2, string WCS_Type, out double[] X_pix, out double[] Y_pix, bool return_zero_based_pixels)` Gets arrays of image [x, y] pixel positions for a list of given world coordinates in degrees at cval1 and cval2. `cval1` An array of coordinate values in degrees on coordinate axis 1. `cval2` An array of coordinate values in degrees on coordinate axis 2. `WCS_Type` The type of WCS solution: "TAN" for tangent-plane or Gnomic projection. Only "TAN" supported at this time. `X_pix` An array of the image x-axis pixel locations. `Y_pix` An array of the image y-axis pixel locations. `return_zero_based_pixels` If the pixels for the image should be interpreted as zero-based, pass true.
 
 
 
