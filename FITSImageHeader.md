@@ -1,4 +1,5 @@
-Typically this class is accessed via an instance of FITSImage, at FITSImage->Header. But if you require an instance of FITSImageHeader to do something with you may use this.
+##Usage##
+Typically this class is accessed via an instance of FITSImage, at FITSImage->Header. But if you require an instance of FITSImageHeader to do something with you may use this. That is, when a FITSImage is constructed, it will contain its header already as part of its construction process.
 
 ## Constructors ##
 
