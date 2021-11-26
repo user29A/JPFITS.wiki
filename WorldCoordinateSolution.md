@@ -70,8 +70,26 @@ WorldCoordinateSolution class for creating, interacting with, and solving the pa
 
 `public void Get_Pixels(double[] cval1, double[] cval2, string WCS_Type, out double[] X_pix, out double[] Y_pix, bool return_zero_based_pixels)` Gets arrays of image [x, y] pixel positions for a list of given world coordinates in degrees at cval1 and cval2. `cval1` An array of coordinate values in degrees on coordinate axis 1. `cval2` An array of coordinate values in degrees on coordinate axis 2. `WCS_Type` The type of WCS solution: "TAN" for tangent-plane or Gnomic projection. Only "TAN" supported at this time. `X_pix` An array of the image x-axis pixel locations. `Y_pix` An array of the image y-axis pixel locations. `return_zero_based_pixels` If the pixels for the image should be interpreted as zero-based, pass true.
 
+`public void Get_Coordinate(double X_pix, double Y_pix, bool zero_based_pixels, string WCS_Type, out double cval1, out double cval2)` Gets the cval1 and cval2 world coordinate in degrees for a given image [x, y] pixel position. 
 
+`public void Get_Coordinate(double X_pix, double Y_pix, bool zero_based_pixels, string WCS_Type, out string cval1_sxgsml, out string cval2_sxgsml)` Gets the cval1 and cval2 world coordinate in sexagesimal for a given image [x, y] pixel position.
 
+`public void Get_Coordinate(double X_pix, double Y_pix, bool zero_based_pixels, string WCS_Type, out double cval1, out double cval2, out string cval1_sxgsml, out string cval2_sxgsml)` Gets the cval1 and cval2 world coordinate in degrees and sexagesimal for a given image [x, y] pixel position.
 
+`public void Get_Coordinates(double[] X_pix, double[] Y_pix, bool zero_based_pixels, string WCS_Type, out double[] cval1, out double[] cval2)` Gets arrays of cval1 and cval2 world coordinates in degrees for a list of given image [x, y] pixel positions.
+
+`public void Get_Coordinates(double[] X_pix, double[] Y_pix, bool zero_based_pixels, string WCS_Type, out string[] cval1_sxgsml, out string[] cval2_sxgsml)` Gets arrays of cval1 and cval2 world coordinates in sexagesimal for a list of given image [x, y] pixel positions.
+
+`public void Get_Coordinates(double[] X_pix, double[] Y_pix, bool zero_based_pixels, string WCS_Type, out double[] cval1, out double[] cval2, out string[] cval1_sxgsml, out string[] cval2_sxgsml)` Gets arrays of cval1 and cval2 world coordinates in degrees and sexagesimal for a list of given image [x, y] pixel positions.
+
+`public void CopyFrom(JPFITS.WorldCoordinateSolution wcs_source)` Copy WCS parameters from another WCS solution into the current instance.
+
+`public void CopyTo(JPFITS.FITSHeader header)` Copy WCS parameters from the current instance into another FITSHeader.
+
+`public void Clear()` Clear all WCS parameters from this instance.
+
+`public bool Exists()` Checks if a WCS solution has been computed for this instance.
+
+`public void Grid_MakeWCSGrid(int imagepixels_width, int imagepixels_height, float xscale, float yscale)` Generates arrays of PointF arrays which represent grid lines in Right Ascension and Declination. The lines are accessed via Grid_RightAscensionPoints and Grid_DeclinationPoints. The sexagesimal labels for each grid line are accessed via Grid_RightAscensionLabels and Grid_DeclinationLabels. `imagepixels_width` Image pixels width.
 
 
