@@ -4,6 +4,8 @@
 
 `public FITSHeaderKey(string name, string value, string comment)` Creates an instance of a FITSHeaderKey, out of a supplied key name, key value, and key comment. If name is either "COMMENT" or an empty String the key will be formatted as a FITS comment line.
 
+## Properties and Members
+
 `public string Name` The name of the key (elements 1 through 8).
 
 `public string Value` The value of the key (elements 11 through 30 typically).
