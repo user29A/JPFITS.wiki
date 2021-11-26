@@ -7,6 +7,11 @@ The FITSBinTable class provides functionality for interacting with BINTABLEs in 
 
 `FITSBinTable(String^ fileName, String^ extensionName);` Create a FITSBinTable object from an existing file and extension. If an empty string is passed as _extensionName_ the first nameless extension will be found, if one exists.
 
+## Properties
+
+`public int NumberOfTableEntriesTFIELDS` NumberOfTableEntries reports the number of fields in the extension, i.e. the TFIELDS value.
+
+
 ## Methods
 
 `array<double>^ GetTTYPEEntry(String^ ttypeEntry);` Return a binary table entry as a double 1-D array, assuming it is a single column non-repeated entry. If the entry has more than one column, use the overload function to get its dimensions.
