@@ -16,6 +16,8 @@ In the case where a primary unit is saved as a stack of images, i.e. a "_**data 
 
 `FITSImage(String^ FullFileName, String^ extensionName, array<int, 1>^ Range, bool Populate_Header, bool Populate_Data, bool Do_Stats, bool do_parallel);`  Same as previous, but read an IMAGE extension to build the object.
 
+`public FITSImage(string fullFileName, int extensionNumber, int[]? range, bool populateHeader, bool populateData, bool doStats, bool doParallel)` >Useful when extensions are not named with EXTNAME keyword. Will return the image at the extension number if they are named regardless.
+
 `FITSImage(String^ FullFileName, String^ DiskUCharBufferName, TypeCode Precision, int NAxis1, int NAxis2);`  Use this only if there is a raw data file on disk containing only the image data. Specify the precision the data is saved at on disk, and its axes dimensions.
 
 ## Writing
@@ -28,7 +30,7 @@ In the case where a primary unit is saved as a stack of images, i.e. a "_**data 
 `void WriteFileFromDiskBuffer(bool DeleteOrigDiskBuffer);`  Use this to save the FITSImage object constructed from the constructor referencing raw data on disk.
 
 ## Static File I/O
-`static array<double, 2>^ ConvertTxtToDblArray(String^ FullFileName, bool IsPoorlyFormatted);`  Convert a text file to an array of data.
+`public static double[,] ConvertTxtToDblArray(string fullFileName, string delimit)`  Convert a text file to an array of data. `delimit` The field delimiter. If unknown pass empty string
 
 `static array<double, 2>^ ReadImageArrayOnly(String^ file, array<int, 1>^ Range, bool do_parallel);`  Just get the image data array from a file on disk.
 
@@ -37,6 +39,10 @@ In the case where a primary unit is saved as a stack of images, i.e. a "_**data 
 `static array<double>^ ReadPrimaryNDimensionalData(String^ fullFileName, array<int>^ &nAxisN);`  Return an N-dimensional primary data unit as a double vector. The axes dimensions are returned to the user in nAxisN.
 
 `static void ExtendizePrimaryImageLayerCube(String^ sourceFullFileName, String^ destFullFileName, array<String^>^ layerExtensionNames);`  Pull out the image layers from the image cube in the primary unit, and write them as named extensions instead.
+
+`public static string[] GetAllExtensionNames(string FileName)` Returns an array of all image table extension names in a FITS file. If there are no image table extensions, returns an empty array.
+
+`public static double[,] DeHotPixel(FITSImage image, double countThreshold)` Identifies and removes hot pixels from an image. The algorithm is not a simple find and replace, but assesses whether a pixel is part of a source with legitimate high values or is a solitary or paired high value which is simply hot. `countThreshold` The pixel value above which a pixel might be considered to be hot.
 
 ## Image Operations
 `void StatsUpD(bool do_parallel);`  Updates the statistics for the primary image: maximum, minimum, mean, median, and standard deviation.
@@ -56,7 +62,7 @@ In the case where a primary unit is saved as a stack of images, i.e. a "_**data 
 `void FlipHorizontal();`  Flips the image across the vertical axis, i.e. left to right.
 
 ## Header Operations
-Header operations may all be accessed via the [FITSImageHeader](https://github.com/user29A/JPFits/wiki/FITSImageHeader) class instance accessed via FITSImage->Header.
+Header operations for an instance may all be accessed via the [FITSImageHeader](https://github.com/user29A/JPFits/wiki/FITSImageHeader) class instance accessed via FITSImage->Header.
 
 ## Static Operators
 One may apply common mathematical operators between FITSImages and/or scalars. For example data_array = FITSImage_A - FITSImage_B, or, FITSImage_C = FITSImage_A - 3.14159. Coded operators are +, -, *, /, and ^, between co-dimensional FITSImage image data arrays (or vectors) and/or scalars with the scalar being either on the right or the left hand side of the operator relative to the image. The operators return a data array, not a FITSImage object, and so if a FITSImage object should have its data updated, use SetImage to update the FITSImage object's data.
@@ -98,4 +104,6 @@ One may apply common mathematical operators between FITSImages and/or scalars. F
 
 `property array<String^>^ HeaderKeyComments`  HeaderKeyComments accesses a string array of all key comments of the primary header. Get only. Use header operations for manipulating the header entries.
 
-`property array<String^>^ Header`  Header returns a fully formatted header card(s) from the FITSImage object's header keys of an appropriate multiple of 2880 bytes.
+`property JPFITS.FITSHeader Header`  Provides access to the image header object.
+
+`public JPFITS.WorldCoordinateSolution WCS` Provides access to the image WCS.
