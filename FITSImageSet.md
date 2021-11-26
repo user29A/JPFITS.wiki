@@ -7,6 +7,8 @@ FITSImageSet class is an ArrayList object to hold, manage, and perform operation
 
 ## Properties
 
+`public FITSImage this[int i]` FITSImageSet indexer accesses the FITSImage object in the FITSImageSet at a given index, i.e. FITSImage f = FITSImageSet[i].
+
 `public int Count` Returns the number of FITSImage objects currently held within the FITSImageSet.
 
 `public bool CoDimensional` Returns whether all primary images in the current FITSImageSet have the same dimension.
