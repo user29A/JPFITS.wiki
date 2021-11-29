@@ -62,7 +62,7 @@ In the case where a primary unit is saved as a stack of images, i.e. a "_**data 
 `void FlipHorizontal();`  Flips the image across the vertical axis, i.e. left to right.
 
 ## Header Operations
-Header operations for an instance may all be accessed via the [FITSImageHeader](https://github.com/user29A/JPFITS/wiki/FITSHeader) class instance accessed via FITSImage->Header.
+Header operations for an instance may all be accessed via the [FITSHeader](https://github.com/user29A/JPFITS/wiki/FITSHeader) class instance accessed via FITSImage->Header.
 
 ## Static Operators
 One may apply common mathematical operators between FITSImages and/or scalars. For example data_array = FITSImage_A - FITSImage_B, or, FITSImage_C = FITSImage_A - 3.14159. Coded operators are +, -, *, /, and ^, between co-dimensional FITSImage image data arrays (or vectors) and/or scalars with the scalar being either on the right or the left hand side of the operator relative to the image. The operators return a data array, not a FITSImage object, and so if a FITSImage object should have its data updated, use SetImage to update the FITSImage object's data.
