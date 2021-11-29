@@ -1,5 +1,5 @@
 ## Usage ##
-FITSImageHeader class for managing FITS file Primary Image headers. Typically this class is accessed via an instance of FITSImage, at FITSImage->Header. That is, when a FITSImage is constructed, it will contain its header already as part of its construction process. But if you require an instance of FITSImageHeader to do something with you may use this. 
+FITSImageHeader class for managing FITS file Image headers. Typically this class is accessed via an instance of FITSImage, at FITSImage->Header. That is, when a FITSImage is constructed, it will contain its header already as part of its construction process. But if you require an instance of FITSImageHeader to do something with you may use this. 
 
 ## Constructors ##
 
