@@ -99,3 +99,11 @@ Gets a sub-array kernel from a primary image given a center position and square 
 * `kernel` The kernel to centroid.
 * `x_centroid` The weighed mean centroid of the kernel on the horizontal axis.
 * `y_centroid` The weighed mean centroid of the kernel on the vertical axis.
+
+`double[] COG` (double[,] ROI, int N_last_fit_pts, out double[] N_points_COG, out double background_signal_per_pix, out double source_signal)
+Determines the Curve of Growth photometry for a source centered in the ROI image.
+* `ROI` The region of interest image to determine the curve of growth for.
+* `N_last_fit_pts` The number of tailing points to fit for linear slope - intercept of this line is source counts, slope is the background count per pixel.
+* `N_points_COG` The number of points for each curve of growth point. Used as the abscissa against the return value.
+* `background_signal_per_pix` The slope of the linear fit line to the tailing points, i.e., the counts per pixel background.
+* `source_signal` The intercept of the linear fit line to the tailing points, i.e., the total central source counts.
