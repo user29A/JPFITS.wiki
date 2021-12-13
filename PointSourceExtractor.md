@@ -78,3 +78,7 @@ Performs a least-squares fit on all sources of the form
 `Save_Source_Table(string delimit)`
 Saves the metadata table of the extracted sources as a delimited text file.
 * `delimit` The delimit argument string: &quot;tab&quot; specifies a tab-delimit, otherwise provide a character (such as the comma &quot;,&quot; etc).
+
+`Generate_Source_RADec_Coords(JPFITS.WorldCoordinateSolution wcs)`
+Generates RA and Dec coordinates for the sources in this instance, using the supplied World Coordinate System instance.
+* `wcs` The world coordinate system to use for converting image pixel locations to world coordinates.
