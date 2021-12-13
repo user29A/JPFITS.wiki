@@ -47,14 +47,14 @@ Attempt to find N strongest sources in an image.
 * `N` The number of strongest sources to try to find.
 * Other parameters as above.
 
-### `Extract_Source_LSFits_Gaussian_Circular(double[] Pinit, double[] LBnds, double[] UBnds)` 
+### `Fit_Sources_Gaussian_Circular(double[] Pinit, double[] LBnds, double[] UBnds)` 
 Performs a least-squares fit on all sources of the form 
 > G(x,y|P) = P(0) * exp( -((x - P(1)).^2 + (y - P(2)).^2 ) / (2*P(3)^2)) + P(4)
 * `Pinit` Initial guesses for the fit parameters. Only P(3) and P(4) are used, all other parameter initial estimates are determined locally.
 * `LBnds` Lower bounds for the fit parameters. Only LBnds(3) and LBnds(4) are used, all other parameter bound estimates are determined locally.
 * `UBnds` Upper bounds for the fit parameters. Only UBnds(3) and LBnds(4) are used, all other parameter bound estimates are determined locally.
 
-### `Extract_Source_LSFits_Gaussian_Elliptical(double[] Pinit, double[] LBnds, double[] UBnds)`
+### `Fit_Sources_Gaussian_Elliptical(double[] Pinit, double[] LBnds, double[] UBnds)`
 Performs a least-squares fit on all sources of the form
 >G(x,y|P) = P(0) * exp( -((x - P(1))*cosd(P(3)) + (y - P(2))*sind(P(3))).^2 / (2*P(4)^2) - ( -(x - P(1))*sind(P(3)) + (y - P(2))*cosd(P(3))).^2 / (2*P(5)^2) ) + P(6).
 * `Pinit` Initial guesses for the fit parameters. Only P(3), P(4), P(5) and P(6) are used, all other parameter initial estimates are determined locally.
