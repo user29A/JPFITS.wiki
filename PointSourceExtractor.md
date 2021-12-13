@@ -35,6 +35,8 @@ https://iopscience.iop.org/article/10.1088/1538-3873/ab7ee8
 * `kernel_radius` The radius (pixels) of the kernel to centroid. 
 * `auto_background` Automatically determine the local background for potential sources.  Not required if background is known to be zeroed, but should have no effect if used in this case. 
 * `kernel_filename_template` The template full file name for the kernels to be saved. Sources will be numbered sequentially. Pass empty string for no saving.
-		
 
+`public void Extract_Attempt_N_Sources(int N, double[,] image, double pix_saturation, double pix_min, double pix_max, double kernel_min, double kernel_max, bool threshholds_as_SN, int kernel_radius, int source_separation, bool auto_background, string kernel_filename_template, bool[,]? ROI_region, bool show_waitbar)` Attempt to find N strongest sources in an image.
+* `N` The number of strongest sources to try to find.
+* Other parameters as above.
 
