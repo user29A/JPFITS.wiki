@@ -91,3 +91,11 @@ Gets a sub-array kernel from a primary image given a center position and square 
 * `x0` The center pixel of the kernel on the horizontal axis of the image.
 * `y0` The center pixel of the kernel on the vertical axis of the image.
 * `radius` The radius of the kernel.
+
+`Centroid(int[] xdata, int[] ydata, double[,] kernel, out double x_centroid, out double y_centroid)`
+ Determines the [x, y] centroid location of a given kernel.
+* `xdata` The horizontal axis values of the kernel.
+* `ydata` The vertical axis values of the kernel.
+* `kernel` The kernel to centroid.
+* `x_centroid` The weighed mean centroid of the kernel on the horizontal axis.
+* `y_centroid` The weighed mean centroid of the kernel on the vertical axis.
