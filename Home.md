@@ -6,7 +6,7 @@ JPFITS is not based upon any other implementation and is written from the ground
 
 JPFITS provides functionality to interact with FITS images and binary table extensions, as well as providing common mathematical methods for the manipulation of data, data reductions, profile fitting, photometry, etc.
 
-JPFITS also implements object-oriented classes for Point Source Extraction, World Coordinate Solutions (WCS), and WCS automated field solving, etc.
+JPFITS also implements object-oriented classes for Point Source Extraction, World Coordinate Solutions (WCS), and WCS automated field solving, FITS Headers and Header Keys, etc.
 
 The world coordinate solver is based on the trigonometric algorithm as described here:
 
