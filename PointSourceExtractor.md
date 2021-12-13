@@ -54,7 +54,7 @@ Performs a least-squares fit on all sources of the form
 * `LBnds` Lower bounds for the fit parameters. Only LBnds(3) and LBnds(4) are used, all other parameter bound estimates are determined locally.
 * `UBnds` Lower bounds for the fit parameters. Only UBnds(3) and LBnds(4) are used, all other parameter bound estimates are determined locally.
 
-###`Extract_Source_LSFits_Gaussian_Elliptical(double[] Pinit, double[] LBnds, double[] UBnds)`
+### `Extract_Source_LSFits_Gaussian_Elliptical(double[] Pinit, double[] LBnds, double[] UBnds)`
 Performs a least-squares fit on all sources of the form
 >G(x,y|P) = P(0) * exp( -((x - P(1))*cosd(P(3)) + (y - P(2))*sind(P(3))).^2 / (2*P(4)^2) - ( -(x - P(1))*sind(P(3)) + (y - P(2))*cosd(P(3))).^2 / (2*P(5)^2) ) + P(6).
 * `Pinit` Initial guesses for the fit parameters. Only P(3), P(4), P(5) and P(6) are used, all other parameter initial estimates are determined locally.
