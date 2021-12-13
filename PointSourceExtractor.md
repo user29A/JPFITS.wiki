@@ -15,7 +15,7 @@ The constructor for the class object used when an image already has a given list
 `PointSourceExtractor(JPFITS.FITSBinTable BinTablePSE)` 
 The constructor for the class object based on a PointSourceExtractor saved from another session.
 
-## Methods
+## Member Methods
 
 `Extract_Sources(double[,] image, double pix_saturation, double pix_min, double pix_max, double kernel_min, double kernel_max, bool threshholds_as_SN, int kernel_radius, int source_separation, bool auto_background, string kernel_filename_template, bool[,]? ROI_region, bool show_waitbar)` 
 Searches for sources within a 2D image array. 
@@ -82,3 +82,12 @@ Saves the metadata table of the extracted sources as a delimited text file.
 `Generate_Source_RADec_Coords(JPFITS.WorldCoordinateSolution wcs)`
 Generates RA and Dec coordinates for the sources in this instance, using the supplied World Coordinate System instance.
 * `wcs` The world coordinate system to use for converting image pixel locations to world coordinates.
+
+## Static Methods
+
+`double[,] GetKernel(double[,] image, int x0, int y0, int radius)`
+Gets a sub-array kernel from a primary image given a center position and square half-width radius.
+* `image` The source image to extract the kernel from.
+* `x0` The center pixel of the kernel on the horizontal axis of the image.
+* `y0` The center pixel of the kernel on the vertical axis of the image.
+* `radius` The radius of the kernel.
