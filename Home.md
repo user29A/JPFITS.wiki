@@ -1,4 +1,4 @@
-(Note that this is still a woefully incomplete account of all the features of the library...work in progress.)
+(Note that this is still an incomplete account of all of the features of the library...work in progress. You will also note code definitions in both c++.net and c#.net, but don't worry about this...the project was converted from c++ to c# at one point.)
 
 FITS File interaction written in Visual Studio C# .Net, compatible across all .Net platforms. 
 
