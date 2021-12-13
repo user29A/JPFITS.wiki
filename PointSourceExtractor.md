@@ -107,3 +107,27 @@ Determines the Curve of Growth photometry for a source centered in the ROI image
 * `N_points_COG` The number of points for each curve of growth point. Used as the abscissa against the return value.
 * `background_signal_per_pix` The slope of the linear fit line to the tailing points, i.e., the counts per pixel background.
 * `source_signal` The intercept of the linear fit line to the tailing points, i.e., the total central source counts.
+
+## Properties
+
+`string[,] Source_Table` Gets a metadata table of the extracted sources.
+
+`double[] Centroids_X` Gets or Sets the x-axis centroids of extracted sources.
+
+`double[] Centroids_Y` Gets or Sets the Y-axis centroids of extracted sources.
+
+`double[] Centroids_Volume` Gets the volume (total count) of extracted sources.
+
+`int N_Sources` Gets the total number of extracted sources.
+
+`int N_SaturatedSources` Gets the number of saturated sources.
+
+`double[,] Fitted_Parameter_List` Gets a list of the fitted parameters for all sources.
+
+`string LSFit_Equation` Gets a string of the equation used for least-squares fitting.
+
+`bool Fitted` Gets a boolean to indicate whether least-squares fits have been performed.
+
+`bool[,] SourceBooleanMap` Returns the boolean source map.
+
+`int[,] SourceIndexMap` Returns the integer index source map.
