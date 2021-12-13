@@ -25,8 +25,8 @@ https://iopscience.iop.org/article/10.1088/1538-3873/ab7ee8
 `source_separation` The separation (pixels) between sources. Only the brightest source within the separation radius is kept. 
 `auto_background` Automatically determine the local background for potential sources.  Not required if background is known to be zeroed, but should have no effect if used in this case. 
 `kernel_filename_template` The template full file name for the kernels to be saved. Sources will be numbered sequentially. Pass empty string for no saving. 
-`ROI_region` A boolean array of valid area to examine. Pass null or array of equal dimension to source image all true for entire image search.
-`show_waitbar` Show a cancellable wait bar.
+`ROI_region` A boolean array of valid area to examine. Pass null or array of equal dimension to source image all true for entire image search. 
+`show_waitbar` Show a cancellable wait bar. 
 		
 
 
