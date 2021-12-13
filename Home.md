@@ -2,7 +2,7 @@
 
 FITS File interaction written in Visual Studio C# .Net, compatible across all .Net platforms. 
 
-JPFITS is not based upon any other implementations and is written from the ground-up, consistent with the FITS standard, designed to interact with FITS files as object-oriented structures. 
+JPFITS is not based upon any other implementation and is written from the ground-up, consistent with the FITS standard, designed to interact with FITS files as object-oriented structures. 
 
 JPFITS provides functionality to interact with FITS images and binary table extensions, as well as providing common mathematical methods for the manipulation of data, data reductions, profile fitting, photometry, etc.
 
