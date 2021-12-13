@@ -68,4 +68,10 @@ Performs a least-squares fit on all sources of the form
 * `LBnds` Lower bounds for the fit parameters. Same restrictions as above.
 * `UBnds` Upper bounds for the fit parameters. Same restrictions as above.
 
-		
+`Fit_Sources_Moffat_Elliptical(double[] Pinit, double[] LBnds, double[] UBnds)`
+Performs a least-squares fit on all sources of the form
+> M(x,y|P) = P(0) * (1 + { ((x - P(1))*cosd(P(3)) + (y - P(2))*sind(P(3))) ^ 2 } / P(4) ^ 2 + { (-(x - P(1))*sind(P(3)) + (y - P(2))*cosd(P(3))) ^ 2 } / P(5) ^ 2) ^ (-P(6)) + P(7).
+* `Pinit` Initial guesses for the fit parameters. Only P(3), P(4), P(5),  P(6) and P(7) are used, all other parameter initial estimates are determined locally.
+* `LBnds` Lower bounds for the fit parameters. Same restrictions as above.
+* `UBnds` Upper bounds for the fit parameters. Same restrictions as above.
+
