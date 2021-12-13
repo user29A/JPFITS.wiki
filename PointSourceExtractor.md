@@ -19,7 +19,7 @@ The constructor for the class object based on a PointSourceExtractor saved from 
 
 ### `Extract_Sources(double[,] image, double pix_saturation, double pix_min, double pix_max, double kernel_min, double kernel_max, bool threshholds_as_SN, int kernel_radius, int source_separation, bool auto_background, string kernel_filename_template, bool[,]? ROI_region, bool show_waitbar)` 
 Searches for sources within a 2D image array. 
-* `image` The 2D image array to find sources in. `pix_saturation` The saturation threshold of of the image pixels, for finding saturation islands. Set equal to zero (0) if not needed. 
+* `image` The 2D image array to find sources in.
 * `pix_saturation` The saturation threshold of the image pixels, for finding saturation islands. Set equal to zero (0) if not needed.
 * `pix_min` The minimum pixel threshold value (or SN) to consider a potential source. 
 * `pix_max` The maximum pixel threshold value (or SN) to consider a potential source. 
