@@ -28,7 +28,13 @@ https://iopscience.iop.org/article/10.1088/1538-3873/ab7ee8
 * `ROI_region` A boolean array of valid area to examine. Pass null or array of equal dimension to source image all true for entire image search. 
 * `show_waitbar` Show a cancellable wait bar. 
 
-`public void Extract_Sources(double[,] image, double[] XCoords, double[] YCoords, int kernel_radius, bool auto_background, string kernel_filename_template)` Determines centroids and other kernel information for known sources at given coordinates. `image` The 2D image array containing the known sources to extract. `XCoords` The x-axis coordinates of the sources. `YCoords` The y-axis coordinates of the sources. `kernel_radius` The radius (pixels) of the kernel to centroid. `auto_background` Automatically determine the local background for potential sources.  Not required if background is known to be zeroed, but should have no effect if used in this case. `kernel_filename_template` The template full file name for the kernels to be saved. Sources will be numbered sequentially. Pass empty string for no saving.
+`public void Extract_Sources(double[,] image, double[] XCoords, double[] YCoords, int kernel_radius, bool auto_background, string kernel_filename_template)` Determines centroids and other kernel information for known sources at given coordinates. 
+* `image` The 2D image array containing the known sources to extract. 
+* `XCoords` The x-axis coordinates of the sources. These can be PSE.Centroids_X.
+* `YCoords` The y-axis coordinates of the sources. These can be PSE.Centroids_Y.
+* `kernel_radius` The radius (pixels) of the kernel to centroid. 
+* `auto_background` Automatically determine the local background for potential sources.  Not required if background is known to be zeroed, but should have no effect if used in this case. 
+* `kernel_filename_template` The template full file name for the kernels to be saved. Sources will be numbered sequentially. Pass empty string for no saving.
 		
 
 
