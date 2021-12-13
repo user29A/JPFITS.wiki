@@ -75,3 +75,6 @@ Performs a least-squares fit on all sources of the form
 * `LBnds` Lower bounds for the fit parameters. Same restrictions as above.
 * `UBnds` Upper bounds for the fit parameters. Same restrictions as above.
 
+`Save_Source_Table(string delimit)`
+Saves the metadata table of the extracted sources as a delimited text file.
+* `delimit` The delimit argument string: &quot;tab&quot; specifies a tab-delimit, otherwise provide a character (such as the comma &quot;,&quot; etc).
