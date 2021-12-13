@@ -40,3 +40,7 @@ https://iopscience.iop.org/article/10.1088/1538-3873/ab7ee8
 * `N` The number of strongest sources to try to find.
 * Other parameters as above.
 
+`Extract_Source_LSFits_Gaussian_Circular(double[] Pinit, double[] LBnds, double[] UBnds)` Performs a least-squares fit on all sources of the form 
+> G(x,y|P) = P(0) * exp( -((x - P(1)).^2 + (y - P(2)).^2 ) / (2*P(3)^2)) + P(4)
+		
+		
