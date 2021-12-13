@@ -1,4 +1,4 @@
-## Usage
+## Overview
 FITSImageSet class is an ArrayList object to hold, manage, and perform operations on a set of FITSImage objects.
 
 ## Constructors
