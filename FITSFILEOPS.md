@@ -31,3 +31,8 @@ FITSFILEOPS static class for facilitating interaction with FITS data on disk. Ty
 * `tableEndPosition` Returns the end position within the FileStream of the main data table, NOT rounded to a data block boundary.
 * `pcount` Returns the number of bytes of any remaining fill plus supplemental heap data area after the main table endposition, IF any heap data exists. Does not represent fill bytes after the main table if no heap exists. Does not include fill bytes after the heap.
 * `theap` Returns the position within the filestream of the beginning of the heap relative to the beginning of the main table. Nominally equal to NAXIS1 * NAXIS2 unless THEAP keyword specifies a larger value.
+
+`string[] GETALLEXTENSIONNAMES(string FileName, string extension_type)` Gets all extension names of a specified extension type in the FITS file.
+* `FileName` The full file name to read from disk.
+* `extension_type` The XTENSION extension type, either: &quot;BINTABLE&quot;, &quot;TABLE&quot;, or &quot;IMAGE&quot;.
+		
