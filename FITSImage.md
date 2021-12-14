@@ -8,17 +8,17 @@ Vectors are transformed to 2D arrays with width = 1, but elements may be indexed
 In the case where a primary unit is saved as a stack of images, i.e. a "_**data cube**_", typically each layer actually represents something unique such as, for example, R, G, and B color bands, etc. This is considered extremely poor practice to save an image set in this way - it is better to save the images as _**named extensions**_ so that each may be given an explicit name and their own unique keywords if necessary. Thus, one may use the function _ExtendizePrimaryImageLayerCube_ to pull the image layer out of the primary data unit and save them as extensions with names provided, etc.
 
 ## Constructors
-`FITSImage(String^ FullFileName, bool mayContainExtensions);`  Create a dummy FITSImage object with arbitrary filename. Set the EXTEND key to true or false.
+`FITSImage(String^ FullFileName, bool mayContainExtensions);` Create a dummy FITSImage object with arbitrary filename. Set the EXTEND key to true or false.
 
 `FITSImage(String^ FullFileName, Object^ ImageData, bool Do_Stats, bool do_parallel);`  Create a FITSImage object with an existing ImageData vector or array of values. Optionally determine statistics of the data and perform construction operation with parallelism.
 
 `FITSImage(String^ FullFileName, array<int, 1>^ Range, bool Populate_Header, bool Populate_Data, bool Do_Stats, bool do_parallel);`  Create a FITSImage object from a primary data unit in a file on disk. Optionally load only a sub-range of the image, populate its header lines, populate its data, and perform statistics and construction operations with parallelism.
 
-`FITSImage(String^ FullFileName, String^ extensionName, array<int, 1>^ Range, bool Populate_Header, bool Populate_Data, bool Do_Stats, bool do_parallel);`  Same as previous, but read an IMAGE extension to build the object.
+`FITSImage(String^ FullFileName, String^ extensionName, array<int, 1>^ Range, bool Populate_Header, bool Populate_Data, bool Do_Stats, bool do_parallel);` Same as previous, but read an IMAGE extension to build the object.
 
 `public FITSImage(string fullFileName, int extensionNumber, int[]? range, bool populateHeader, bool populateData, bool doStats, bool doParallel)` >Useful when extensions are not named with EXTNAME keyword. Will return the image at the extension number if they are named regardless.
 
-`FITSImage(String^ FullFileName, String^ DiskUCharBufferName, TypeCode Precision, int NAxis1, int NAxis2);`  Use this only if there is a raw data file on disk containing only the image data. Specify the precision the data is saved at on disk, and its axes dimensions.
+`FITSImage(String^ FullFileName, String^ DiskUCharBufferName, TypeCode Precision, int NAxis1, int NAxis2);` Use this only if there is a raw data file on disk containing only the image data. Specify the precision the data is saved at on disk, and its axes dimensions.
 
 ## Writing
 `void WriteImage(TypeCode Precision, bool do_parallel);`  Write the image as a primary unit with its internal filename, at the specified precision, and optionally with parallelism for constructing the buffers. Any existing extensions of a file with the same name will be conserved.
@@ -42,7 +42,8 @@ In the case where a primary unit is saved as a stack of images, i.e. a "_**data 
 
 `public static string[] GetAllExtensionNames(string FileName)` Returns an array of all image table extension names in a FITS file. If there are no image table extensions, returns an empty array.
 
-`public static double[,] DeHotPixel(FITSImage image, double countThreshold)` Identifies and removes hot pixels from an image. The algorithm is not a simple find and replace, but assesses whether a pixel is part of a source with legitimate high values or is a solitary or paired high value which is simply hot. `countThreshold` The pixel value above which a pixel might be considered to be hot.
+`public static double[,] DeHotPixel(FITSImage image, double countThreshold)` Identifies and removes hot pixels from an image. The algorithm is not a simple find and replace, but assesses whether a pixel is part of a source with legitimate high values or is a solitary or paired high value which is simply hot. 
+* `countThreshold` The pixel value above which a pixel might be considered to be hot.
 
 ## Image Operations
 `void StatsUpD(bool do_parallel);`  Updates the statistics for the primary image: maximum, minimum, mean, median, and standard deviation.
