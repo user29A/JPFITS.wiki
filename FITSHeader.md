@@ -3,9 +3,13 @@ FITSImageHeader class for managing FITS file Image headers. Typically this class
 
 ## Constructors ##
 
-`FITSImageHeader(bool mayContainExtensions, array<double, 2>^ image);` Creates an instance of a FITSImageHeader, with options to indicate whether extensions are present, and sets essential keywords for a given image it will be the header for. If the image is to be an extension, then use GetFormattedHeaderBlock to pull the header out with SIMPLE = T changed to XTENSION = IMAGE for writing. `mayContainExtensions` If true, keyword EXTEND = T is added, otherwise it is left out. `image` If image is nullptr, then NAXIS = 0 and there are no NAXISn keywords or BSCALE or BZERO. Otherwise NAXIS, NAXISn, BSCALE and BZERO are set as per the image dimensions. If the image will be saved at a different precision than double, use  SetBITPIXNAXISBSCZ(precision, image) at write time.
+`FITSImageHeader(bool mayContainExtensions, array<double, 2>^ image);` Creates an instance of a FITSImageHeader, with options to indicate whether extensions are present, and sets essential keywords for a given image it will be the header for. If the image is to be an extension, then use GetFormattedHeaderBlock to pull the header out with SIMPLE = T changed to XTENSION = IMAGE for writing. 
+* `mayContainExtensions` If true, keyword EXTEND = T is added, otherwise it is left out. 
+* `image` If image is nullptr, then NAXIS = 0 and there are no NAXISn keywords or BSCALE or BZERO. Otherwise NAXIS, NAXISn, BSCALE and BZERO are set as per the image dimensions. If the image will be saved at a different precision than double, use  SetBITPIXNAXISBSCZ(precision, image) at write time.
 
-`FITSImageHeader(ArrayList^ headerlines, bool populate_nonessential);` Creates an instance of a FITSImageHeader out of a String^ list of header lines. Typically the headerlines would be returned from FITSFILEOPS::SCANPRIMARYUNIT. `headerlines` A String^ list of header lines to be extracted and formatted into keys, values, and comments, or as comment lines. `populate_nonessential` If false, non-essential key lines will be ignored. Saves a little bit of construction time if you don't need those, but they'll be lost if you re-write the file without them.
+`FITSImageHeader(ArrayList^ headerlines, bool populate_nonessential);` Creates an instance of a FITSImageHeader out of a String^ list of header lines. Typically the headerlines would be returned from FITSFILEOPS::SCANPRIMARYUNIT. 
+* `headerlines` A String^ list of header lines to be extracted and formatted into keys, values, and comments, or as comment lines. 
+* `populate_nonessential` If false, non-essential key lines will be ignored. Saves a little bit of construction time if you don't need those, but they'll be lost if you re-write the file without them.
 
 ## Members ##
 `String^ GetKeyName(int index);` GetKeyName returns the key name of the primary header line at index. Returns empty String if the index exceeds the number of header lines. `index` The zero-based line number to get the key name from.
