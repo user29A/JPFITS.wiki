@@ -9,6 +9,8 @@ In the case where a primary unit is saved as a stack of images, i.e. a "_**data 
 
 ## Constructors
 `FITSImage(String^ FullFileName, bool mayContainExtensions);` Create a dummy FITSImage object with arbitrary filename. Set the EXTEND key to true or false.
+* `fullFileName` File name. May be anything for this dummy object, but if provided should follow a normal directory structure with file name and extension. Otherwise pass empty string.
+* `mayContainExtensions` Sets the EXTEND keyword if true for the dummy header of this FITSImage.
 
 `FITSImage(String^ FullFileName, Object^ ImageData, bool Do_Stats, bool do_parallel);`  Create a FITSImage object with an existing ImageData vector or array of values. Optionally determine statistics of the data and perform construction operation with parallelism.
 
