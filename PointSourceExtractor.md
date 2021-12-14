@@ -17,7 +17,7 @@ The constructor for the class object based on a PointSourceExtractor saved from 
 
 ## Member Methods
 
-`Extract_Sources(double[,] image, double pix_saturation, double pix_min, double pix_max, double kernel_min, double kernel_max, bool threshholds_as_SN, int kernel_radius, int source_separation, bool auto_background, string kernel_filename_template, bool[,]? ROI_region, bool show_waitbar)` 
+`void Extract_Sources(double[,] image, double pix_saturation, double pix_min, double pix_max, double kernel_min, double kernel_max, bool threshholds_as_SN, int kernel_radius, int source_separation, bool auto_background, string kernel_filename_template, bool[,]? ROI_region, bool show_waitbar)` 
 Searches for sources within a 2D image array. 
 * `image` The 2D image array to find sources in.
 * `pix_saturation` The saturation threshold of the image pixels, for finding saturation islands. Set equal to zero (0) if not needed.
@@ -33,7 +33,7 @@ Searches for sources within a 2D image array.
 * `ROI_region` A boolean array of valid area to examine. Pass null or array of equal dimension to source image all true for entire image search. 
 * `show_waitbar` Show a cancellable wait bar. 
 
-`Extract_Sources(double[,] image, double[] XCoords, double[] YCoords, int kernel_radius, bool auto_background, string kernel_filename_template)` 
+`void Extract_Sources(double[,] image, double[] XCoords, double[] YCoords, int kernel_radius, bool auto_background, string kernel_filename_template)` 
 Determines centroids and other kernel information for known sources at given coordinates. 
 * `image` The 2D image array containing the known sources to extract. 
 * `XCoords` The x-axis coordinates of the sources. These can be PSE.Centroids_X.
@@ -42,44 +42,44 @@ Determines centroids and other kernel information for known sources at given coo
 * `auto_background` Automatically determine the local background for potential sources.  Not required if background is known to be zeroed, but should have no effect if used in this case. 
 * `kernel_filename_template` The template full file name for the kernels to be saved. Sources will be numbered sequentially. Pass empty string for no saving.
 
-`Extract_Attempt_N_Sources(int N, double[,] image, double pix_saturation, double pix_min, double pix_max, double kernel_min, double kernel_max, bool threshholds_as_SN, int kernel_radius, int source_separation, bool auto_background, string kernel_filename_template, bool[,]? ROI_region, bool show_waitbar)` 
+`void Extract_Attempt_N_Sources(int N, double[,] image, double pix_saturation, double pix_min, double pix_max, double kernel_min, double kernel_max, bool threshholds_as_SN, int kernel_radius, int source_separation, bool auto_background, string kernel_filename_template, bool[,]? ROI_region, bool show_waitbar)` 
 Attempt to find N strongest sources in an image.
 * `N` The number of strongest sources to try to find.
 * Other parameters as above.
 
-`Fit_Sources_Gaussian_Circular(double[] Pinit, double[] LBnds, double[] UBnds)` 
+`void Fit_Sources_Gaussian_Circular(double[] Pinit, double[] LBnds, double[] UBnds)` 
 Performs a least-squares fit on all sources of the form 
 > G(x,y|P) = P(0) * exp( -((x - P(1)).^2 + (y - P(2)).^2 ) / (2*P(3)^2)) + P(4)
 * `Pinit` Initial guesses for the fit parameters. Only P(3) and P(4) are used, all other parameter initial estimates are determined locally.
 * `LBnds` Lower bounds for the fit parameters. Only LBnds(3) and LBnds(4) are used, all other parameter bound estimates are determined locally.
 * `UBnds` Upper bounds for the fit parameters. Only UBnds(3) and LBnds(4) are used, all other parameter bound estimates are determined locally.
 
-`Fit_Sources_Gaussian_Elliptical(double[] Pinit, double[] LBnds, double[] UBnds)`
+`void Fit_Sources_Gaussian_Elliptical(double[] Pinit, double[] LBnds, double[] UBnds)`
 Performs a least-squares fit on all sources of the form
 > G(x,y|P) = P(0) * exp( -((x - P(1))*cosd(P(3)) + (y - P(2))*sind(P(3))).^2 / (2*P(4)^2) - ( -(x - P(1))*sind(P(3)) + (y - P(2))*cosd(P(3))).^2 / (2*P(5)^2) ) + P(6).
 * `Pinit` Initial guesses for the fit parameters. Only P(3), P(4), P(5) and P(6) are used, all other parameter initial estimates are determined locally.
 * `LBnds` Lower bounds for the fit parameters. Same restrictions as above.
 * `UBnds` Upper bounds for the fit parameters. Same restrictions as above.
 
-`Fit_Sources_Moffat_Circular(double[] Pinit, double[] LBnds, double[] UBnds)`
+`void Fit_Sources_Moffat_Circular(double[] Pinit, double[] LBnds, double[] UBnds)`
 Performs a least-squares fit on all sources of the form
 > M(x,y|P) = P(0) * ( 1 + { (x - P(1))^2 + (y - P(2))^2 } / P(3)^2 ) ^ (-P(4)) + P(5).
 * `Pinit` Initial guesses for the fit parameters. Only P(3), P(4), P(5) are used, all other parameter initial estimates are determined locally.
 * `LBnds` Lower bounds for the fit parameters. Same restrictions as above.
 * `UBnds` Upper bounds for the fit parameters. Same restrictions as above.
 
-`Fit_Sources_Moffat_Elliptical(double[] Pinit, double[] LBnds, double[] UBnds)`
+`void Fit_Sources_Moffat_Elliptical(double[] Pinit, double[] LBnds, double[] UBnds)`
 Performs a least-squares fit on all sources of the form
 > M(x,y|P) = P(0) * (1 + { ((x - P(1))*cosd(P(3)) + (y - P(2))*sind(P(3))) ^ 2 } / P(4) ^ 2 + { (-(x - P(1))*sind(P(3)) + (y - P(2))*cosd(P(3))) ^ 2 } / P(5) ^ 2) ^ (-P(6)) + P(7).
 * `Pinit` Initial guesses for the fit parameters. Only P(3), P(4), P(5),  P(6) and P(7) are used, all other parameter initial estimates are determined locally.
 * `LBnds` Lower bounds for the fit parameters. Same restrictions as above.
 * `UBnds` Upper bounds for the fit parameters. Same restrictions as above.
 
-`Save_Source_Table(string delimit)`
+`void Save_Source_Table(string delimit)`
 Saves the metadata table of the extracted sources as a delimited text file.
 * `delimit` The delimit argument string: &quot;tab&quot; specifies a tab-delimit, otherwise provide a character (such as the comma &quot;,&quot; etc).
 
-`Generate_Source_RADec_Coords(JPFITS.WorldCoordinateSolution wcs)`
+`void Generate_Source_RADec_Coords(JPFITS.WorldCoordinateSolution wcs)`
 Generates RA and Dec coordinates for the sources in this instance, using the supplied World Coordinate System instance.
 * `wcs` The world coordinate system to use for converting image pixel locations to world coordinates.
 
@@ -92,7 +92,7 @@ Gets a sub-array kernel from a primary image given a center position and square 
 * `y0` The center pixel of the kernel on the vertical axis of the image.
 * `radius` The radius of the kernel.
 
-`Centroid(int[] xdata, int[] ydata, double[,] kernel, out double x_centroid, out double y_centroid)`
+`void Centroid(int[] xdata, int[] ydata, double[,] kernel, out double x_centroid, out double y_centroid)`
  Determines the [x, y] centroid location of a given kernel.
 * `xdata` The horizontal axis values of the kernel.
 * `ydata` The vertical axis values of the kernel.
