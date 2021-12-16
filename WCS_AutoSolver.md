@@ -30,4 +30,21 @@ The solver automatically determines corresponding points in a an image and a cat
 * `image_width` The 1-based width of the source image from where the source pixels points originate.
 * `image_height` The 1-based height of the source image from where the source pixels points originate.
 * `wcspoints` The catalogue sky coordinate values, in degrees, corresponding to the region in the image of the source pixel positions.
+
+## Properties
+
+`WorldCoordinateSolution WCS_Solution` Returns the World Coordinate Solution
+
+`PointSourceExtractor PSE_Extraction` Returns the most recent Point Source Extraction
+
+`string Status_Log` Gets or Sets the Status Log
+
+`bool Cancelled` Gets or Sets the Cancel State of the Solver
+
+`bool Solving` Gets the Solving State of the Solver
+
+`bool Solved` Gets the Solution State of the Solver
+
+`int Progress` Gets Progress percentage of the Solver
 		
+`bool Solver_Parallelized` Gets or Sets the Solver to run parallelized (default is true)
