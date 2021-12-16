@@ -1,5 +1,24 @@
 ## Overview 
 
-WCSAutoSolver is based on the trigonometric algorithm as described here: https://iopscience.iop.org/article/10.1088/1538-3873/ab7ee8
+WCS_AutoSolver is based upon the trigonometric algorithm as described here: https://iopscience.iop.org/article/10.1088/1538-3873/ab7ee8
 
-The solver automatically determines corresponding points in a an image and a catalogue, such that a [World Coordinate Solution](https://github.com/user29A/JPFITS/wiki/WorldCoordinateSolution)
+The solver automatically determines corresponding points in a an image and a catalogue, such that a [World Coordinate Solution](https://github.com/user29A/JPFITS/wiki/WorldCoordinateSolution) may then be computed for the image.
+
+## Constructors
+
+`public WCSAutoSolver(string WCS_type, int Number_of_Points, JPFITS.FITSImage Fits_Img, bool[,] Image_ROI, double Image_Saturation, bool auto_background, int PSE_kernel_radius, int PSE_separation_radius, string Fits_Catalogue_BinTable_File, string Catalogue_Extension_Name, string Catalogue_CVAL1_Name, string Catalogue_CVAL2_Name, string Catalogue_Magnitude_Name, bool Refine)` Initializes the WCS_AutoSolver class including performing source extraction on a given FITS image.
+* `WCS_type` The WCS transformation type. Solution only uses TAN at this time.
+* `Number_of_Points` The number of points N to use to compare image coordinates to catalogue coordinates. Suggest N equals 25 for good correspondence, N equals 50 for poor, N equals 100 for very poor.
+* `Fits_Img` The JPFITS.FITSImage containing the primary image data.
+* `Image_ROI` The region of interest of the FITS image to search for point sources, of identical size to the FITS image. Pass null or all true for entire image.
+* `Image_Saturation` The saturation level of the source image for mapping saturated sources. Pass zero if no saturated sources exist.
+* `auto_background` Automatically determine local background for each centroiding kernel.
+* `PSE_kernel_radius` The radius of the point-source-extraction kernel, in pixels, greater than or equal to 1.
+* `PSE_separation_radius` The minimum separation of point sources, in pixels, greater than or equal to PSE_kernel_radius.
+* `Fits_Catalogue_BinTable_File` The full path file name of the FITS binary table containing the catalogue data.
+* `Catalogue_Extension_Name` The extension name of the FITS binary table which contains the catalogue data. If empty string is passed then the first binary table extension is assumed.
+* `Catalogue_CVAL1_Name` The name of the entry inside the binary table which lists the CVAL1 (i.e. right ascension) coordinates.
+* `Catalogue_CVAL2_Name` The name of the entry inside the binary table which lists the CVAL2 (i.e. declination) coordinates.
+* `Catalogue_Magnitude_Name` The name of the entry inside the binary table which lists the source magnitudes.
+* `Refine` Option to automatically refine the solution further with additional points after the initial solution is found.
+		
