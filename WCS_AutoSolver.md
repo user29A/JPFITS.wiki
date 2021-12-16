@@ -15,7 +15,7 @@ The solver automatically determines corresponding points in a an image and a cat
 * `auto_background` Automatically determine local background for each centroiding kernel.
 * `PSE_kernel_radius` The radius of the point-source-extraction kernel, in pixels, greater than or equal to 1.
 * `PSE_separation_radius` The minimum separation of point sources, in pixels, greater than or equal to PSE_kernel_radius.
-* `Fits_Catalogue_BinTable_File` The full path file name of the FITS binary table containing the catalogue data.
+* `Fits_Catalogue_BinTable_File` The full path file name of the FITS binary table containing the catalogue data. The catalogue file must correspond to the area of sky in the image. Use `AstroQuery` to gather the appropriate catalogue file.
 * `Catalogue_Extension_Name` The extension name of the FITS binary table which contains the catalogue data. If empty string is passed then the first binary table extension is assumed.
 * `Catalogue_CVAL1_Name` The name of the entry inside the binary table which lists the CVAL1 (i.e. right ascension) coordinates.
 * `Catalogue_CVAL2_Name` The name of the entry inside the binary table which lists the CVAL2 (i.e. declination) coordinates.
