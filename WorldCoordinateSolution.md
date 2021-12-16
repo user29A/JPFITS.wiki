@@ -64,7 +64,7 @@ WorldCoordinateSolution class for creating, interacting with, and solving the pa
 
 `string GetCTYPEn(int coordinate_Axis)` Gets the world coordinate solution type for one-based axis n: CTYPEn(int n).
 
-`void Solve_WCS(string WCS_Type, double[] X_pix, double[] Y_pix, bool zero_based_pixels, double[] cval1, double[] cval2, JPFITS.FITSHeader header)` Solves the projection parameters for a given list of pixel and coordinate values. Pass nullptr for FITS if writing WCS parameters to a primary header not required. 
+`void Solve_WCS(string WCS_Type, double[] X_pix, double[] Y_pix, bool zero_based_pixels, double[] cval1, double[] cval2, JPFITS.FITSHeader header)` Solves the projection parameters for a given list of pixel and coordinate values. Pass nullptr for `header` if writing WCS parameters to a primary header not required. 
 * `WCS_Type` The world coordinate solution type. For example: TAN, for tangent-plane or Gnomic projection. Only TAN is currently supported. 
 * `X_pix` An array of the image x-axis pixel locations. 
 * `Y_pix` An array of the image y-axis pixel locations. 
