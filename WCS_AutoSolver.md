@@ -21,4 +21,13 @@ The solver automatically determines corresponding points in a an image and a cat
 * `Catalogue_CVAL2_Name` The name of the entry inside the binary table which lists the CVAL2 (i.e. declination) coordinates.
 * `Catalogue_Magnitude_Name` The name of the entry inside the binary table which lists the source magnitudes.
 * `Refine` Option to automatically refine the solution further with additional points after the initial solution is found.
+
+`public WCSAutoSolver(string WCS_type, JPMath.PointD[] pixels, bool zero_based_pixels, int pixels_tolerance_radius, int image_width, int image_height, JPMath.PointD[] wcspoints)` Initializes the WCS_AutoSolver class for an existing pair of pixel source and catalogue coordinates.
+* `WCS_type` The WCS transformation type. Solution only uses TAN at this time.
+* `pixels` The source pixel positions in computer graphics coordinates, i.e., origin top left of screen.
+* `zero_based_pixels` If the source pixel positions are zero-based.
+* `pixels_tolerance_radius` The tolerance of the source positions, identical to usage as the PSE_kernel_radius in the other constructor. Typically 2 (pixels).
+* `image_width` The 1-based width of the source image from where the source pixels points originate.
+* `image_height` The 1-based height of the source image from where the source pixels points originate.
+* `wcspoints` The catalogue sky coordinate values, in degrees, corresponding to the region in the image of the source pixel positions.
 		
