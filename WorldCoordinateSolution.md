@@ -6,7 +6,7 @@ WorldCoordinateSolution class for creating, interacting with, and solving the pa
 
 `WorldCoordinateSolution()` Default constructor.
 
-`WorldCoordinateSolution(JPFITS.FITSHeader header)` Constructor based on an existing FITS image header which contains FITS standard keywords for a WCS solution.
+`WorldCoordinateSolution(JPFITS.FITSHeader header)` Constructor based on an existing FITS image header which contains FITS standard keywords for a WCS solution. Throws an exception if WCS keywords are not found in the specified header.
 
 ## Properties
 
