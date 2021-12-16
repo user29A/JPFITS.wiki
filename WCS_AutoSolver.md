@@ -70,7 +70,7 @@ The solver automatically determines corresponding points in a an image and a cat
 * `catalogue` A string for the catalogue to query. Options are (case insensitive): "Gaia"
 * `ra_deg` A string of the right ascension in degrees.
 * `dec_deg` A string of the declination in degrees.
-* `result_savepathfilename` The filename to save the catalogue. If saving is not required, pass an empty string.
+* `result_savepathfilename` The filename to save the query catalogue. If saving is not required, pass an empty string.
 * `radius` A string of the region radius in arcminutes.
 * `square` Pass 1 if the region is square, 0 for circle.
 		
