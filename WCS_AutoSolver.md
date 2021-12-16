@@ -2,7 +2,7 @@
 
 WCS_AutoSolver is based upon the trigonometric algorithm as described here: https://iopscience.iop.org/article/10.1088/1538-3873/ab7ee8
 
-The solver automatically determines corresponding points in a an image and a catalogue, such that a [World Coordinate Solution](https://github.com/user29A/JPFITS/wiki/WorldCoordinateSolution) may then be computed for the image.
+The solver automatically determines corresponding points in a an image and a catalogue, such that a [World Coordinate Solution](https://github.com/user29A/JPFITS/wiki/WorldCoordinateSolution) may then be computed for the image. Unlike other popular automated WCS solvers which take ages to run and fail all the time, WCS_AutoSolver will automatically solve your image WCS in a few milliseconds.
 
 ## Constructors
 
