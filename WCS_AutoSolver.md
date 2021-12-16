@@ -24,7 +24,7 @@ The solver automatically determines corresponding points in a an image and a cat
 
 `public WCSAutoSolver(string WCS_type, JPMath.PointD[] pixels, bool zero_based_pixels, int pixels_tolerance_radius, int image_width, int image_height, JPMath.PointD[] wcspoints)` Initializes the WCS_AutoSolver class for an existing pair of pixel source and catalogue coordinates.
 * `WCS_type` The WCS transformation type. Solution only uses TAN at this time.
-* `pixels` The source pixel positions in computer graphics coordinates, i.e., origin top left of screen.
+* `pixels` The source pixel positions in computer graphics coordinate orientation, i.e., origin top left of image.
 * `zero_based_pixels` If the source pixel positions are zero-based.
 * `pixels_tolerance_radius` The tolerance of the source positions, identical to usage as the PSE_kernel_radius in the other constructor. Typically 2 (pixels).
 * `image_width` The 1-based width of the source image from where the source pixels points originate.
