@@ -8,7 +8,7 @@ JPFITS provides functionality to interact with FITS images and binary table exte
 
 JPFITS also implements object-oriented classes for Point Source Extraction, World Coordinate Solutions (WCS), WCS automated field solving, FITS Headers and Header Keys, etc.
 
-The world coordinate solver is based on the trigonometric algorithm as described here:
+The automatic world coordinate solver is based on the trigonometric algorithm as described here:
 
 https://iopscience.iop.org/article/10.1088/1538-3873/ab7ee8
 
