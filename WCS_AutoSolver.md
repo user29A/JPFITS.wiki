@@ -63,4 +63,14 @@ The solver automatically determines corresponding points in a an image and a cat
 * `Percentage_matches_stop` Stop and solve solution when Percentage matches are found between image and catalogue coordinates. Suggest 25.
 * `condition_arrays` Optionally condition the triangle arrays. Suggest true.
 * `show_report_form` Optionally shows a cancellable Form which displays the solution progress.
+
+## Static Methods
+
+`static int AstroQuery(string catalogue, string ra_deg, string dec_deg, ref string result_savepathfilename, string radius, string square)` Queries the Gaia catalogue for entries within a specified region
+* `catalogue` A string for the catalogue to query. Options are (case insensitive): "Gaia"
+* `ra_deg` A string of the right ascension in degrees.
+* `dec_deg` A string of the declination in degrees.
+* `result_savepathfilename` The filename to save the catalogue. If saving is not required, pass an empty string.
+* `radius` A string of the region radius in arcminutes.
+* `square` Pass 1 if the region is square, 0 for circle.
 		
