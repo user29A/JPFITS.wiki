@@ -48,3 +48,19 @@ The solver automatically determines corresponding points in a an image and a cat
 `int Progress` Gets Progress percentage of the Solver
 		
 `bool Solver_Parallelized` Gets or Sets the Solver to run parallelized (default is true)
+
+## Methods
+
+`void SolveAsync(double scale_init, double scale_lb, double scale_ub, double rotation_init, double rotation_lb, double rotation_ub, double vertex_tolerance, int N_matches_stop, int Percentage_matches_stop, bool condition_arrays, bool show_report_form)` Intitates the auto-solver algorithm asynchronously.
+* `scale_init` The initial scale guess, in arcseconds per pixel.
+* `scale_lb` The lower bound of the scale range, in arcseconds per pixel.
+* `scale_ub` The upper bound of the scale range, in arcseconds per pixel.
+* `rotation_init` The initial field rotation guess, in degrees.
+* `rotation_lb` The lower bound of the field rotation range, in degrees, greater than or equal to -180
+* `rotation_ub` The upper bound of the field rotation range, in degrees, less than or equal to 180
+* `vertex_tolerance` The tolerance of the vertex angles when comparing triangles, in degrees. Suggest 0.25.
+* `N_matches_stop` Stop and solve solution when N matches are found between image and catalogue coordinates. N_matches_stop greater than or equal to 3. Suggest 6. Solution likely requires confirmation at 3 or 4.
+* `Percentage_matches_stop` Stop and solve solution when Percentage matches are found between image and catalogue coordinates. Suggest 25.
+* `condition_arrays` Optionally condition the triangle arrays. Suggest true.
+* `show_report_form` Optionally shows a cancellable Form which displays the solution progress.
+		
