@@ -66,7 +66,7 @@ The solver automatically determines corresponding points in a an image and a cat
 
 ## Static Methods
 
-`static int AstroQuery(string catalogue, string ra_deg, string dec_deg, ref string result_savepathfilename, string radius, string square)` Queries the Gaia catalogue for entries within a specified region
+`int AstroQuery(string catalogue, string ra_deg, string dec_deg, ref string result_savepathfilename, string radius, string square)` Queries the Gaia catalogue for entries within a specified region. Returns 0 if the query was successful.
 * `catalogue` A string for the catalogue to query. Options are (case insensitive): "Gaia"
 * `ra_deg` A string of the right ascension in degrees.
 * `dec_deg` A string of the declination in degrees.
