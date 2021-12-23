@@ -13,14 +13,43 @@ In the case where a primary unit is saved as a stack of images, i.e. a "_**data 
 * `mayContainExtensions` Sets the EXTEND keyword if true for the dummy header of this FITSImage.
 
 `FITSImage(String^ FullFileName, Object^ ImageData, bool Do_Stats, bool do_parallel);`  Create a FITSImage object with an existing ImageData vector or array of values. Optionally determine statistics of the data and perform construction operation with parallelism.
+* `FullFileName` The intended full path file name of the FITS file.
+* `ImageData` A vector or array of data values of any valid FITS type, for example double, int, short, float, etc.
+* `Do_Stats` Compute the statistics of the data when the FITSImage object is formed (min, max, mean, sum, stdv).
+* `do_parallel` Compute the statistics using parallelism (saves a bit of construction time for large image on multithreaded machines).
 
 `FITSImage(String^ FullFileName, array<int, 1>^ Range, bool Populate_Header, bool Populate_Data, bool Do_Stats, bool do_parallel);`  Create a FITSImage object from a primary data unit in a file on disk. Optionally load only a sub-range of the image, populate its header lines, populate its data, and perform statistics and construction operations with parallelism.
+* `FullFileName` The full path file name of the FITS file on disk.
+* `range` Range is ZERO based 1-D int array [xmin xmax ymin ymax].  Pass null or Range[0] = -1 to default to full image size.
+* `populateHeader` Optionally populate the header - sometimes you just want the data, and can skip reading the non-essential header lines.
+* `populateData` Optionally populate the image data array - sometimes you just want the header and don't need the data.
+* `doStats` Optionally perform the statistics to determine min, max, mean, median, and standard deviation of the image data (if populated) - saves time if you don't need those.
+* `doParallel` Populate the FITSImage object Image Data and perform stats (if true) with parallelization.
 
 `FITSImage(String^ FullFileName, String^ extensionName, array<int, 1>^ Range, bool Populate_Header, bool Populate_Data, bool Do_Stats, bool do_parallel);` Same as previous, but read an IMAGE extension to build the object.
+* `FullFileName` The full path file name of the FITS file on disk.
+* `extensionName` The EXTNAME extension name of the image. If an empty string is passed, the first nameless IMAGE extension will be read. Exception if no such extension exits.
+* `range` Range is ZERO based 1-D int array [xmin xmax ymin ymax].  Pass null or Range[0] = -1 to default to full image size.
+* `populateHeader` Optionally populate the header - sometimes you just want the data, and can skip reading the non-essential header lines.
+* `populateData` Optionally populate the image data array - sometimes you just want the header and don't need the data.
+* `doStats` Optionally perform the statistics to determine min, max, mean, median, and standard deviation of the image data (if populated) - saves time if you don't need those.
+* `doParallel` Populate the FITSImage object Image Data and perform stats (if true) with parallelization.
 
 `public FITSImage(string fullFileName, int extensionNumber, int[]? range, bool populateHeader, bool populateData, bool doStats, bool doParallel)` >Useful when extensions are not named with EXTNAME keyword. Will return the image at the extension number if they are named regardless.
+* `FullFileName` The full path file name of the FITS file on disk.
+* `extensionNumber` The ONE-BASED extension number of the image.
+* `range` Range is ZERO based 1-D int array [xmin xmax ymin ymax].  Pass null or Range[0] = -1 to default to full image size.
+* `populateHeader` Optionally populate the header - sometimes you just want the data, and can skip reading the non-essential header lines.
+* `populateData` Optionally populate the image data array - sometimes you just want the header and don't need the data.
+* `doStats` Optionally perform the statistics to determine min, max, mean, median, and standard deviation of the image data (if populated) - saves time if you don't need those.
+* `doParallel` Populate the FITSImage object Image Data and perform stats (if true) with parallelization.
 
-`FITSImage(String^ FullFileName, String^ DiskUCharBufferName, TypeCode Precision, int NAxis1, int NAxis2);` Use this only if there is a raw data file on disk containing only the image data. Specify the precision the data is saved at on disk, and its axes dimensions.
+`FITSImage(String^ FullFileName, String^ DiskUCharBufferName, TypeCode Precision, int NAxis1, int NAxis2);` Use this only if there is a raw data file on disk containing only the image data. Specify the precision the data is saved at on disk, and its axes dimensions. Use `WriteFileFromDiskBuffer` immediately after to write the data as a FITS file.
+* `fullFileName` File name for the FITS object.
+* `DiskUCharBufferName` File name of the disk byte data.
+* `Precision` Precision of the data stored in the disk char array.
+* `NAxis1` Length of the 1st axis (x-axis)
+* `NAxis2` Length of the 2nd axis (y-axis)
 
 ## Writing
 `void WriteImage(TypeCode Precision, bool do_parallel);`  Write the image as a primary unit with its internal filename, at the specified precision, and optionally with parallelism for constructing the buffers. Any existing extensions of a file with the same name will be conserved.
