@@ -52,11 +52,21 @@ In the case where a primary unit is saved as a stack of images, i.e. a "_**data 
 * `NAxis2` Length of the 2nd axis (y-axis)
 
 ## Writing
-`void WriteImage(TypeCode Precision, bool do_parallel);`  Write the image as a primary unit with its internal filename, at the specified precision, and optionally with parallelism for constructing the buffers. Any existing extensions of a file with the same name will be conserved.
+`void WriteImage(TypeCode Precision, bool do_parallel);` Write a FITS image to disk as a primary header and primary image from the FITSImage object with its existing file name. If the file name already exists on disk, the primary unit will be overwritten, and any existing extensions will be appended to conserve the data file.
+* `precision` Byte precision at which to write the image data.
+* `doParallel` Populate the underlying byte arrays for writing with parallelization.
 
-`void WriteImage(String^ FullFileName, TypeCode Precision, bool do_parallel);`  Same as above, but specify the file name.
+`void WriteImage(String^ FullFileName, TypeCode Precision, bool do_parallel);` Write a FITS image to disk as a primary header and primary image from the FITSImage object with a given file name. If the file name already exists on disk, the primary unit will be overwritten, and any existing extensions will be appended to conserve the data file.
+* `fullFileName` File name.
+* `precision` Byte precision at which to write the image data.
+* `doParallel` Populate the underlying byte arrays for writing with parallelization.
 
-`void WriteImage(String^ FullFileName, String^ extensionName, bool overwriteExtensionIfExists, TypeCode Precision, bool do_parallel);`  Save the image as an extension. Any existing primary unit and other extensions will be conserved in the file.
+`void WriteImage(String^ FullFileName, String^ extensionName, bool overwriteExtensionIfExists, TypeCode Precision, bool do_parallel);` Write a FITS image to disk as an extension from the FITSImage object with a given file name. The existing primary unit and any other extensions will be conserved to the file.
+* `fullFileName` File name. Pass the object&apos;s own FullFileName to write to its existing file name. If the file doesn't yet exist on disk, then a new file will be created with an empty Primary Unit, and the image will be written as an extension. If the file does exist, then the extension will be written with the logic for the overwriteIfExists parameter, and the existing primary unit and any other extensions will be conserved to the file.
+* `extensionName` The EXTNAME extension name of the IMAGE extension. If an empty string is passed, the first nameless IMAGE extension will be written to. If no such extension exists, the extension will be written as a new extension to the FITS file.
+* `overwriteExtensionIfExists` If the image extension already exists it can be overwritten. If it exists and the option is given to not overwrite it, then an exception will be thrown.
+* `precision` Byte precision at which to write the image data.
+* `doParallel` Populate the underlying byte arrays for writing with parallelization.
 
 `void WriteFileFromDiskBuffer(bool DeleteOrigDiskBuffer);`  Use this to save the FITSImage object constructed from the constructor referencing raw data on disk.
 
