@@ -9,7 +9,7 @@ Class for converting 2D image data arrays to bitmaps, including three layer imag
 * `scaling` Data scaling: 0 = linear; 1 = square root; 2 = squared; 3 = log.
 * `colour` Artificial color mapping: 0 = grayscale; 1 = jet; 2 = winter; 3 = lines (detects contours and edges).
 * `invert` Invert tone...i.e. black becomes white.
-* `DImCLim` The image contrast limits. A 2-element array which clips the low (element 1) and high (element 2) values of the image array when forming the bitmap.
+* `DImCLim` The image contrast limits. A 2-element vector which clips the low (element 1) and high (element 2) values of the image array when forming the bitmap. Suggest [mean(image)-0.5*stdv(image) mean(image)+5*stdv(image)]
 * `WinWidth` If it is a small image required, the function will bin if necessary. If no binning desired then set to Int32.Maxvalue.
 * `WinHeight` If it is a small image required, the function will bin if necessary. If no binning desired then set to Int32.Maxvalue.
 * `invertYaxis` Flip the image vertically...i.e. about the central horizontal axis.
