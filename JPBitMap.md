@@ -1,4 +1,4 @@
-## Usage ##
+## Overview ##
 
 Class for converting 2D image data arrays to bitmaps, including three layer images for color image bitmaps, and single layers as grayscale or artificial color.
 
