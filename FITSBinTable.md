@@ -11,7 +11,7 @@ The FITSBinTable class provides functionality for interacting with BINTABLEs in 
 
 `public int NumberOfTableEntriesTFIELDS` NumberOfTableEntries reports the number of fields in the extension, i.e. the TFIELDS value.
 
-`public int[] TableDataRepeats` TableDataTypes reports the number of columns or repeats in each table entry. Variable repeat (heap data) entries only report 1...use GetTTYPERowRepeatsHeapEntry to get the number of repeats for a given row.
+`public int[] TableDataRepeats` TableDataRepeats reports the number of columns or repeats in each table entry. Variable repeat (heap data) entries only report 1...use GetTTYPERowRepeatsHeapEntry to get the number of repeats for a given row.
 
 `public string[] TableDataLabelsTTYPE` TableDataLabels reports the name of each table entry, i.e. the TTYPE values.
 
