@@ -4,6 +4,10 @@ WCS_AutoSolver is based upon the trigonometric algorithm as described here: http
 
 The solver automatically determines corresponding points in a an image and a catalogue, such that a [World Coordinate Solution](https://github.com/user29A/JPFITS/wiki/WorldCoordinateSolution) may then be computed for the image. Unlike other popular automated WCS solvers which take ages to run and fail all the time, WCS_AutoSolver will automatically solve your image WCS in a few milliseconds.
 
+The solver algorithm is also implemented in Python, although it is single-threaded there:
+
+https://github.com/user29A/fastrometry/wiki
+
 ## Constructors
 
 `public WCSAutoSolver(string WCS_type, int Number_of_Points, JPFITS.FITSImage Fits_Img, bool[,] Image_ROI, double Image_Saturation, bool auto_background, int PSE_kernel_radius, int PSE_separation_radius, string Fits_Catalogue_BinTable_File, string Catalogue_Extension_Name, string Catalogue_CVAL1_Name, string Catalogue_CVAL2_Name, string Catalogue_Magnitude_Name, bool Refine)` Initializes the WCS_AutoSolver class including performing source extraction on a given FITS image.
