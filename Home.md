@@ -1,6 +1,6 @@
 (Note that this is an incomplete account of all of the features of the library. You will also note code definitions in both c++.net and c#.net, but don't worry about this...the project was converted from c++ to c# at one point.)
 
-FITS File interaction written in Visual Studio C# .Net, compatible across all .Net platforms. 
+FITS File interaction written in Visual Studio C# .Net. 
 
 JPFITS is not based upon any other implementation and is written from the ground-up, consistent with the FITS standard, designed to interact with FITS files as object-oriented structures. 
 
