@@ -1,4 +1,4 @@
-(Note that this is an incomplete account of all of the features of the library. You will also note code definitions in both c++.net and c#.net, but don't worry about this...the project was converted from c++ to c# at one point.)
+(Note that this is an incomplete account of all of the features of the library. You may also note code definitions on this Wiki in both c++.net and c#.net, but don't worry about this...the project was converted from c++ to c# at one point.)
 
 FITS File interaction written in Visual Studio C# .Net. 
 
@@ -17,3 +17,4 @@ All function parameters, methods, properties, etc., are coded with XML descripti
 
 ## Parallelism
 Everything which is reasonable to parallelize in order to benefit from the computation speed increase for multi-threaded systems has been done so. In all such cases function options are given in order to specify the use of parallelism or not. Generally, most image manipulation functions are highly amenable to parallelism. No parallelism is forced, i.e., any code which may execute parallelized is given a user option to do so or not.
+
