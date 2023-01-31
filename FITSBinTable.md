@@ -3,7 +3,7 @@ The FITSBinTable class provides functionality for interacting with BINTABLEs in 
 
 ## Constructors
 
-`FITSBinTable();` Create an empty FITSBinTable object. TTYPE entries may be added later via SetTTYPEEntries or AddTTYPEEntry. An extension name can be added at write-time.
+`FITSBinTable(string extensionName);` Create an empty FITSBinTable object. TTYPE entries may be added later via SetTTYPEEntries or AddTTYPEEntry. An extension name must be provided.
 
 `FITSBinTable(String^ fileName, String^ extensionName);` Create a FITSBinTable object from an existing file and extension. If an empty string is passed as _extensionName_ the first nameless extension will be found, if one exists.
 
