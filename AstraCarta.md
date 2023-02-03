@@ -6,8 +6,11 @@ Provides query access to the Gaia Data Release 3 Archive (GaiaDR3), for download
 `FITSImage fimg = new FITSImage("C:\\Users\\Joseph E Postma\\Desktop\\median tonny\\MU Cam_513515_West_Clear_60s_-40d.fit", null, true, true, true, true);`
 
 `//you have to know if your RA & DEC keywords are in degree.degree format, or sexagesimal. AstraCarta needs degree.degree, these images are sexagesimal`
+
 `string sra = fimg.Header.GetKeyValue("RA");`
+
 `string sdec = fimg.Header.GetKeyValue("DEC");`
+
 `WorldCoordinateSolution.SexagesimalElementsToDegreeElements(sra, sdec, "", out double dra, out double ddec);`
 
 `//populate the optional arguments for AstraCarta query`
