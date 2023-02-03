@@ -3,8 +3,6 @@ Provides query access to the Gaia Data Release 3 Archive (GaiaDR3), for download
 
 ##Usage Example
 
-#Code Example
-
 `FITSImage fimg = new FITSImage("C:\\Users\\Joseph E Postma\\Desktop\\median tonny\\MU Cam_513515_West_Clear_60s_-40d.fit", null, true, true, true, true);`
 
 `//you have to know if your RA & DEC keywords are in degree.degree format, or sexagesimal.`<br />
