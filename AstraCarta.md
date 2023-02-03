@@ -12,14 +12,14 @@ Provides query access to the Gaia Data Release 3 Archive (GaiaDR3), for download
 
 `//populate the optional arguments for AstraCarta query`
 `ArrayList args = new ArrayList();//only need a single list with argument values AFTER the argument switch. Booleans don’t need a value and their presence indicates true.`
-keys.Add("-fitsout");//need a fits binary table for WCS solver
-keys.Add("-overwrite");//overwrite existing files instead of appending 
-keys.Add(“-buffer”);//just for demo
-keys.Add(2);//enlarge the query region by 2 arcminutes around the nominal image field
+`keys.Add("-fitsout");//need a fits binary table for WCS solver`
+`keys.Add("-overwrite");//overwrite existing files instead of appending`
+`eys.Add(“-buffer”);//just for demo`
+`keys.Add(2);//enlarge the query region by 2 arcminutes around the nominal image field`
 
-string fullcataloguepath = AstraCarta.Query(ra, dec, 1.8, fimg.Width, fimg.Height, keys);//calls GaiaDR3 online //keys is optional and can be left out entirely if no options needed
+`string fullcataloguepath = AstraCarta.Query(ra, dec, 1.8, fimg.Width, fimg.Height, keys);//calls GaiaDR3 online //keys is optional and can be left out entirely if no options needed`
 
-MessageBox.Show(fullcataloguepath);`
+`MessageBox.Show(fullcataloguepath);`
 
 ## Constructors
 
