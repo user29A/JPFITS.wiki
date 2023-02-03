@@ -3,6 +3,8 @@ Provides query access to the Gaia Data Release 3 Archive (GaiaDR3), for download
 
 ##Usage Example
 
+#Code Example
+
 `FITSImage fimg = new FITSImage("C:\\Users\\Joseph E Postma\\Desktop\\median tonny\\MU Cam_513515_West_Clear_60s_-40d.fit", null, true, true, true, true);`
 
 `//you have to know if your RA & DEC keywords are in degree.degree format, or sexagesimal.`<br />
@@ -18,7 +20,7 @@ Provides query access to the Gaia Data Release 3 Archive (GaiaDR3), for download
 `eys.Add(“-buffer”);//just for demo`<br />
 `keys.Add(2);//enlarge the query region by 2 arcminutes around the nominal image field`<br />
 
-`string fullcataloguepath = AstraCarta.Query(ra, dec, 1.8, fimg.Width, fimg.Height, keys);//calls GaiaDR3 online`<br />
+`string fullcataloguepath = AstraCarta.Query(dra, ddec, 1.8, fimg.Width, fimg.Height, keys);//calls GaiaDR3 online`<br />
 `//keys is optional and can be left out entirely if no options needed`<br />
 
 `MessageBox.Show(fullcataloguepath);`
