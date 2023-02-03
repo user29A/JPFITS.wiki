@@ -5,7 +5,8 @@ Provides query access to the Gaia Data Release 3 Archive (GaiaDR3), for download
 
 `FITSImage fimg = new FITSImage("C:\\Users\\Joseph E Postma\\Desktop\\median tonny\\MU Cam_513515_West_Clear_60s_-40d.fit", null, true, true, true, true);`
 
-`//you have to know if your RA & DEC keywords are in degree.degree format, or sexagesimal. AstraCarta needs degree.degree, these images are sexagesimal`
+`//you have to know if your RA & DEC keywords are in degree.degree format, or sexagesimal.`
+`//AstraCarta needs degree.degree, these images are sexagesimal`
 
 `string sra = fimg.Header.GetKeyValue("RA");`
 
@@ -14,7 +15,7 @@ Provides query access to the Gaia Data Release 3 Archive (GaiaDR3), for download
 `WorldCoordinateSolution.SexagesimalElementsToDegreeElements(sra, sdec, "", out double dra, out double ddec);`
 
 `//populate the optional arguments for AstraCarta query`
-`ArrayList args = new ArrayList();//only need a single list with argument values AFTER the argument switch. Booleans don’t need a value and their presence indicates true.`
+`ArrayList args = new ArrayList();
 `keys.Add("-fitsout");//need a fits binary table for WCS solver`
 `keys.Add("-overwrite");//overwrite existing files instead of appending`
 `eys.Add(“-buffer”);//just for demo`
